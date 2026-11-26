@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Личный кабинет</title>
+  </head>
+
+  <body>
+    <nav>
+      <a href="/">Главная</a> | <a href="/about">О нас</a> |
+      <a href="/contacts">Контакты</a>
+    </nav>
+
+    <h1>Личный кабинет</h1>
+
+    <p>Добро пожаловать, {{ username }}!</p>
+
+    <h2>Мои данные</h2>
+
+    <p>Логин: {{ username }}</p>
+    <p>ID аккаунта: {{ account_id }}</p>
+    <p>Статус: Авторизованный пользователь</p>
+
+    <form action="/logout" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button type="submit">Выйти</button>
+    </form>
+  </body>
+</html>

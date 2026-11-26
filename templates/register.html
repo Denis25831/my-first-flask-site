@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Регистрация</title>
+  </head>
+  <body>
+    <h1>Регистрация</h1>
+
+    <form action="/register" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <p>
+        <input
+          type="text"
+          name="username"
+          placeholder="Придумай логин"
+          required
+        />
+      </p>
+
+      <p>
+        <input
+          type="password"
+          name="password"
+          placeholder="Придумай пароль"
+          required
+        />
+      </p>
+
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+  </body>
+</html>

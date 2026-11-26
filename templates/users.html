@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Список пользователей</title>
+  </head>
+  <body>
+    <h1>Зарегистрированные пользователи</h1>
+    <h2>Статистика</h2>
+    <h2>Пользователи по городам</h2>
+
+    <table border="1">
+      <tr>
+        <th>Город</th>
+        <th>Количество пользователей</th>
+      </tr>
+
+      {% for city in city_stats %}
+      <tr>
+        <td>{{ city[0] }}</td>
+        <td>{{ city[1] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <h2>Поиск по городу</h2>
+
+    <form action="/users" method="GET">
+      <input type="text" name="city" placeholder="Введите город" />
+      <input type="number" name="age" placeholder="Введите возраст" />
+
+      <button type="submit">Найти</button>
+    </form>
+
+    <p>Всего пользователей: {{ total_users }}</p>
+    <p>Средний возраст: {{ average_age }}</p>
+    <p>Самый старший возраст: {{ max_age }}</p>
+
+    <table border="1">
+      <tr>
+        <th>№</th>
+        <th>Имя</th>
+        <th>Возраст</th>
+        <th>Город</th>
+        <th>Действие</th>
+      </tr>
+
+      {% for user in users %}
+      <tr>
+        <td>{{ user[0] }}</td>
+        <td>{{ user[1] }}</td>
+        <td>{{ user[2] }}</td>
+        <td>{{ user[3] }}</td>
+        <td>
+          <form action="/delete/{{ user[0] }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit">Удалить</button>
+          </form>
+          <a href="/edit/{{ user[0] }}">Редактировать</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <p><a href="/">Вернуться на главную</a></p>
+  </body>
+</html>

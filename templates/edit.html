@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Редактирование анкеты</title>
+  </head>
+  <body>
+    <h1>Редактирование анкеты</h1>
+
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <p>
+        Имя:
+        <input type="text" name="username" value="{{ user[1] }}" required />
+      </p>
+
+      <p>
+        Возраст:
+        <input type="number" name="age" value="{{ user[2] }}" required />
+      </p>
+
+      <p>
+        Город:
+        <input type="text" name="city" value="{{ user[3] }}" required />
+      </p>
+
+      <button type="submit">Сохранить изменения</button>
+    </form>
+
+    <p><a href="/users">Вернуться к списку</a></p>
+  </body>
+</html>

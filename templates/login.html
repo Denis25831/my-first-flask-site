@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Вход</title>
+  </head>
+  <body>
+    <h1>Вход в аккаунт</h1>
+
+    <form action="/login" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <p>
+        <input type="text" name="username" placeholder="Твой логин" required />
+      </p>
+
+      <p>
+        <input
+          type="password"
+          name="password"
+          placeholder="Твой пароль"
+          required
+        />
+      </p>
+
+      <button type="submit">Войти</button>
+    </form>
+  </body>
+</html>

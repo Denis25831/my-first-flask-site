@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Мой первый сайт</title>
+  </head>
+  <body>
+    {% with messages = get_flashed_messages() %} {% for message in messages %}
+    <p style="color: red">{{ message }}</p>
+    {% endfor %} {% endwith %}
+    <h1>Мой первый сайт</h1>
+
+    <a href="/">Главная</a> | <a href="/about">О нас</a> |
+    <a href="/contacts">Контакты</a>
+
+    <hr />
+
+    <h2>Заполни анкету</h2>
+
+    <form action="/greeting" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <p>
+        <input type="text" name="username" placeholder="Твоё имя" required />
+
+        <input type="number" name="age" placeholder="Твой возраст" required />
+
+        <input type="text" name="city" placeholder="Твой город" required />
+        <button type="submit">Отправить</button>
+      </p>
+      <p>
+        <a href="/users">Посмотреть всех пользователей</a>
+      </p>
+    </form>
+  </body>
+</html>

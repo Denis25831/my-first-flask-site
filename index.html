@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мой первый сайт</title>
+    <style>
+      body {
+        background-color: pink;
+        color: blue;
+        font-family: Arial;
+      }
+      button {
+        background-color: green;
+        color: white;
+        font-size: 30px;
+        padding: 20px 20px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+      }
+      .card {
+        background-color: greenyellow;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 30px;
+        width: 300px;
+        border: 5px solid darkblue;
+        margin-bottom: 20px;
+      }
+      .special {
+        background-color: royalblue;
+      }
+      .card:hover {
+        background-color: purple;
+      }
+      .cards {
+        display: flex;
+        gap: 60px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button:hover {
+        background-color: purple;
+      }
+      input {
+        padding: 12px;
+        margin: 10px;
+        border-radius: 8px;
+        border: 2px solid blue;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="4.jpg" alt="Моя фотография" />
+    <a href="https://www.google.com">Мой любимый сайт</a>
+    <h1 id="title">Моя первая веб-страница</h1>
+    <p id="description">
+      Я студент университета.Я изучаю програмирвание ,чтобы написать сайт для
+      путешественников
+    </p>
+    <h2 id="interests">Мои интересы</h2>
+    <ul>
+      <li>Програмирование</li>
+      <li>Музыка</li>
+      <li>Путешествия</li>
+    </ul>
+    <button onclick="alert('Привет, программист!')">Нажми меня</button>
+    <button onclick="changeText()">Изменить текст</button>
+    <button onclick="returnText()">Вернуть текст</button>
+    <button onclick="changeInterests()">Изменить интересы</button>
+    <button onclick="returnInterests()">Вернуть интересы</button>
+
+    <h3>Мои цели</h3>
+    <p>Выучить Python</p>
+    <p>Выучить Go</p>
+    <p>Выучить Rust</p>
+    <p>Найти работу.....</p>
+    <div class="cards">
+      <div class="card">
+        <h2>Мои достижения</h2>
+        <p>Учеба в3уе</p>
+      </div>
+      <div class="card">
+        <h2>Мои хобби</h2>
+        <p>животные</p>
+      </div>
+
+      <div class="card special">
+        <h2>Мои привычки</h2>
+        <p>зарядка</p>
+      </div>
+      <div class="card special">
+        <h2>Мои мечты</h2>
+        <p>машина</p>
+      </div>
+    </div>
+    <h2>Форма регистрации</h2>
+    <form>
+      <input id="userName" type="text" placeholder="Введите ваше имя" />
+      <button type="button" onclick="checkName()">Проверить имя</button>
+      <br /><br />
+      <input
+        id="userPassword"
+        type="password"
+        placeholder="Введите ваш пароль"
+      />
+      <button type="button" onclick="checkPassword()">Проверить пароль</button>
+      <br /><br />
+      <input type="email" placeholder="Введите ваш email" />
+      <br /><br />
+      <input type="number" placeholder="Введите ваш возраст" />
+      <br /><br />
+      <button type="submit">Зарегистрироваться</button>
+      <input id="userAge" type="number" placeholder="Введите возраст" />
+      <button type="button" onclick="checkAge()">Проверить возраст</button>
+    </form>
+    <script>
+      function checkPassword() {
+        let password = document.getElementById("userPassword").value;
+
+        if (password === "12345") {
+          alert("Пароль правильный");
+        } else {
+          alert("Неправильный пароль");
+        }
+      }
+      function checkAge() {
+        let age = Number(document.getElementById("userAge").value);
+
+        if (age >= 18) {
+          alert("Тебе уже 18 или больше!");
+        } else {
+          alert("Тебе меньше 18!");
+        }
+      }
+      function changeText() {
+        document.getElementById("title").textContent = "Я будущий программист!";
+      }
+      function returnText() {
+        document.getElementById("title").textContent =
+          "Моя первая веб-страница";
+      }
+      function changeInterests() {
+        document.getElementById("interests").textContent = "Мои увлечения";
+      }
+      function returnInterests() {
+        document.getElementById("interests").textContent = "Мои интересы";
+      }
+      let name = "Алексей";
+      let age = 16;
+      if (age >= 18) {
+        console.log("Ты совершеннолетний");
+      } else {
+        console.log("Ты несовершеннолетний");
+      }
+      function checkName() {
+        let userName = document.getElementById("userName").value;
+
+        if (userName === "") {
+          alert("Ты не ввёл имя!");
+        } else {
+          alert("Привет, " + userName);
+        }
+      }
+      let a = 10;
+      let b = 5;
+      console.log(a + b);
+      console.log(a - b);
+      console.log(a * b);
+      console.log(a / b);
+
+      console.log(name);
+      console.log(age);
+      console.log("Я изучаю JavaScript!");
+      let city = "Гомель";
+      console.log(city);
+      city = "Минск";
+      console.log(city);
+      let MyName = "Василий";
+      let MyAge = 20;
+      console.log(MyName);
+      console.log(MyAge);
+      let MyCity = "Каир";
+      console.log(MyCity);
+      let mumAge = 56;
+      if (mumAge >= 55) {
+        console.log("Ты пенсионер");
+      } else {
+        console.log("еще работай");
+      }
+      console.log("Проверка массивов!");
+      let cities = ["Минск", "Гомель", "Каир", "Хургада"];
+      console.log(cities);
+      let hobbies = ["Программирование", "Музыка", "Путешествия"];
+      console.log(hobbies[0]); // Программирование
+      console.log(hobbies[1]); // Музыка
+      console.log(hobbies[2]); // Путешествия
+      hobbies.push("Спорт");
+      console.log(hobbies);
+      for (let i = 0; i < hobbies.length; i++) {
+        console.log(hobbies[i]);
+      }
+      let countries = ["ЮАР", "ЕГИПЕТ", "НИГЕР"];
+      console.log(countries);
+      console.log(countries[1]);
+
+      countries.push("НИГЕРИЯ");
+      console.log(countries);
+      for (let i = 0; i < countries.length; i++) {
+        console.log(countries[i]);
+      }
+    </script>
+  </body>
+</html>
