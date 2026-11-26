@@ -36,6 +36,8 @@ def create_db():
     conn.commit()
     conn.close()
 
+create_db()
+
 @app.route("/")
 def home():
     user_name = "Алексей"
@@ -350,6 +352,5 @@ def greeting():
 
 
 if __name__ == "__main__":
-    create_db()
     print("Запускаем Waitress...")
     serve(app, host="127.0.0.1", port=5000)
